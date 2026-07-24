@@ -18,8 +18,18 @@ h1 {
 
 /* Search Section */
 
-div {
+/*div {
     text-align: center;
+    margin-top: 20px;
+}*/
+
+.search-wrapper {
+    text-align: center;
+    margin-top: 20px;
+}
+.search-container {
+    position: relative;
+    display: inline-block;
     margin-top: 20px;
 }
 
@@ -85,6 +95,8 @@ p {
     gap: 50px;
 
     padding: 90px;
+
+   
 }
 
 .animeCard {
@@ -100,9 +112,7 @@ p {
     padding-bottom: 5px;
 
     transition: 0.3s;
-   
 
-    
 }
 
 .animeCard:hover {
@@ -133,4 +143,31 @@ p {
     height: 320px;
 
     object-fit: cover;
+}
+#suggestions {
+   
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        background: rgb(11, 9, 9);
+        border: 1px solid #ccc;
+        z-index: 1000;
+        
+    }
+.search-box {
+    position: relative;
+    
+}
+
+.search-container {
+    position: relative;
+    display: inline-block;
+}
+.suggestion {
+    color: aqua;
+    padding: 1px;
+    cursor: pointer;
+}
+.suggestion:hover {
+    background-color: lightgray;
 }

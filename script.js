@@ -8,6 +8,8 @@
 const animeContainer = document.getElementById("animeContainer");
 console.log(animeContainer);
 
+const suggestions = document.getElementById("suggestions");
+
 
 const searchButton = document.getElementById("searchbtn");
 
@@ -23,6 +25,15 @@ searchButton.addEventListener("click", function () {
     searchAnime();
 });
 
+searchInput.addEventListener("input", function () {
+    
+
+    if (searchInput.value.length < 4) {
+        suggestions.innerHTML = "";
+        return;}
+         console.log(searchInput.value);
+     searchSuggestions();
+ });
 
 searchInput.addEventListener("keypress", function (event) {
     if (event.key === "Enter") {
@@ -44,7 +55,8 @@ async function searchAnime() {
     //console.log(animeName);
 
     const response = await fetch(
-        `https://api.jikan.moe/v4/anime?q=${animeName}`
+       // `https://api.jikan.moe/v4/anime?q=${animeName}`
+        `https://api.jikan.moe/v4/anime?q=naruto`
     );
    
     const data = await response.json();
@@ -67,7 +79,42 @@ async function searchAnime() {
 animeContainer.appendChild(card);
 
     });
+}
 
+
+
+
+    async function searchSuggestions() {
+        const animeName = searchInput.value.trim();
+
+        const response = await fetch(
+            `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(animeName)}`
+        );
+        
+        const data = await response.json();
+
+        suggestions.innerHTML = "";
+
+        data.data.slice(0, 5).forEach(function(anime) {
+            const sugg = document.createElement("div");
+            sugg.className = "suggestion";
+sugg.innerHTML = `<h2>${anime.title}</h2>`;
+           suggestions.appendChild(sugg);
+
+           sugg.addEventListener("click", function () {
+            
+            searchInput.value = anime.title;
+
+        suggestions.innerHTML = "";
+
+        searchAnime()
+
+        });
+
+
+    });
+}
+    
     // title.textContent = anime.title;
 
     // rating.textContent = `⭐ ${anime.score}`;
@@ -87,7 +134,7 @@ animeContainer.appendChild(card);
     // console.log(data.data[0].images.jpg.small_image_url);
 
 
-}
+
 
 // console.log("poster:", poster);
 // console.log("title:", title);
