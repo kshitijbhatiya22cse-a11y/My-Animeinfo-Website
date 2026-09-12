@@ -171,3 +171,8 @@ p {
 .suggestion:hover {
     background-color: lightgray;
 }
+
+#modalContent img {
+    display: block;
+    margin: 0 auto;
+}

@@ -13,6 +13,9 @@ const suggestions = document.getElementById("suggestions");
 
 const searchButton = document.getElementById("searchbtn");
 
+const animeModal = document.getElementById("animeModal");
+const modalContent = document.getElementById("modalContent");
+
 //searchButton.addEventListener("click", function () {
    //console.log("Button Clicked!");
 //);
@@ -55,7 +58,7 @@ async function searchAnime() {
     //console.log(animeName);
 
     const response = await fetch(
-       // `https://api.jikan.moe/v4/anime?q=${animeName}`
+      //  `https://api.jikan.moe/v4/anime?q=${anime.title}`
         `https://api.jikan.moe/v4/anime?q=naruto`
     );
    
@@ -76,6 +79,14 @@ async function searchAnime() {
         <h2>${anime.title}</h2>
         <p>⭐ ${anime.score ?? "N/A"}</p>
         `;
+
+        card.addEventListener("click", function () {
+            
+            showAnimeDetails(anime.mal_id);
+            //alert(anime.title);
+           // console.log(anime)
+//console.log(anime.mal_id);
+        });
 animeContainer.appendChild(card);
 
     });
@@ -87,7 +98,7 @@ animeContainer.appendChild(card);
     async function searchSuggestions() {
         const animeName = searchInput.value.trim();
 
-        const response = await fetch(
+        const details = await fetch(
             `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(animeName)}`
         );
         
@@ -143,3 +154,43 @@ sugg.innerHTML = `<h2>${anime.title}</h2>`;
 
 
 
+async function showAnimeDetails(id) {
+    
+   
+ 
+
+    //console.log(animeName);
+
+    const response = await fetch(
+        `https://api.jikan.moe/v4/anime/${id}`
+    
+    );
+   
+    const data = await response.json();
+    console.log(data);
+  
+    const anime = data.data;
+
+    modalContent.innerHTML = `
+    <img src="${anime.images.jpg.image_url}" alt="${anime.title}">
+
+<h2>${anime.title}</h2>
+
+<p>⭐ ${anime.score ?? "N/A"}</p>
+
+<p>Episodes: ${anime.episodes ?? "N/A"}</p>
+
+<p>Year: ${anime.year ?? "N/A"}</p>
+
+<p>${anime.synopsis ?? "No synopsis available."}</p>
+`;
+animeModal.style.display = "block";
+
+    animeContainer.innerHTML = "";
+   
+   
+    // const anime = data.data[0];
+    
+            //alert(anime.title);
+
+}
