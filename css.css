@@ -176,3 +176,7 @@ p {
     display: block;
     margin: 0 auto;
 }
+
+#modalContent h2 {
+    color: rgb(23, 25, 2);
+}

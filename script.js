@@ -16,6 +16,10 @@ const searchButton = document.getElementById("searchbtn");
 const animeModal = document.getElementById("animeModal");
 const modalContent = document.getElementById("modalContent");
 
+const animeDetails = document.getElementById("animeDetails");
+
+const closeModal = document.getElementById("closeModal");
+
 //searchButton.addEventListener("click", function () {
    //console.log("Button Clicked!");
 //);
@@ -48,7 +52,9 @@ searchInput.addEventListener("keypress", function (event) {
 //     animeContainer.innerHTML = "<h2 color=Black >No anime found.</h2>";
 //     return;
 // }
-
+closeModal.addEventListener("click", function () {
+    animeModal.style.display = "none";
+});
 
 async function searchAnime() {
     
@@ -171,7 +177,8 @@ async function showAnimeDetails(id) {
   
     const anime = data.data;
 
-    modalContent.innerHTML = `
+     
+    animeDetails.innerHTML = `
     <img src="${anime.images.jpg.image_url}" alt="${anime.title}">
 
 <h2>${anime.title}</h2>
@@ -187,8 +194,7 @@ async function showAnimeDetails(id) {
 animeModal.style.display = "block";
 
     animeContainer.innerHTML = "";
-   
-   
+
     // const anime = data.data[0];
     
             //alert(anime.title);
