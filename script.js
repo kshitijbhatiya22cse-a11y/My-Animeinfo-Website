@@ -20,10 +20,18 @@ const animeDetails = document.getElementById("animeDetails");
 
 const closeModal = document.getElementById("closeModal");
 
+
+const showFavorites = document.getElementById("showFavorites");
 //searchButton.addEventListener("click", function () {
    //console.log("Button Clicked!");
 //);
+let favorites = localStorage.getItem("favorites");
 
+if (favorites === null) {
+    favorites = [];
+} else {
+    favorites = JSON.parse(favorites);
+}
 
 const searchInput = document.getElementById("Searchfield");
 
@@ -48,6 +56,19 @@ searchInput.addEventListener("keypress", function (event) {
     }
    
 });
+
+showFavorites.addEventListener("click", function () {
+    displayFavorites();
+});
+
+const alreadyFavorite = favorites.some(function(item) {
+    return item.mal_id === anime.mal_id;
+});
+
+if (alreadyFavorite) {
+    favoriteBtn.textContent = "❌ Remove from Favorites";
+}
+
 // if (data.data.length === 0) {
 //     animeContainer.innerHTML = "<h2 color=Black >No anime found.</h2>";
 //     return;
@@ -190,7 +211,35 @@ async function showAnimeDetails(id) {
 <p>Year: ${anime.year ?? "N/A"}</p>
 
 <p>${anime.synopsis ?? "No synopsis available."}</p>
+<button id="favoriteBtn">
+    ❤️ Add to Favorites
+</button>
 `;
+
+const favoriteBtn = document.getElementById("favoriteBtn");
+favoriteBtn.addEventListener("click", function () {
+
+    const alreadyFavorite = favorites.some(function(item) {
+        return item.mal_id === anime.mal_id;
+    });
+
+    if (alreadyFavorite) {
+
+        favorites = favorites.filter(function(item) {
+            return item.mal_id !== anime.mal_id;
+        });
+
+        favoriteBtn.textContent = "❤️ Add to Favorites";
+
+    } else {
+
+        favorites.push(anime);
+
+        favoriteBtn.textContent = "❌ Remove from Favorites";
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+});
 animeModal.style.display = "block";
 
     animeContainer.innerHTML = "";
@@ -199,4 +248,24 @@ animeModal.style.display = "block";
     
             //alert(anime.title);
 
+}
+function displayFavorites() {
+    animeContainer.innerHTML = "";
+
+    favorites.forEach(function(anime) {
+        const card = document.createElement("div");
+        card.className = "animeCard";
+
+        card.innerHTML = `
+            <img src="${anime.images.jpg.image_url}" alt="${anime.title}">
+            <h2>${anime.title}</h2>
+            <p>⭐ ${anime.score ?? "N/A"}</p>
+        `;
+
+        card.addEventListener("click", function () {
+            showAnimeDetails(anime.mal_id);
+        });
+
+        animeContainer.appendChild(card);
+    });
 }
